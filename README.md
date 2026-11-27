@@ -11,7 +11,7 @@ API REST desarrollada con **Node.js**, **Express** y **Mongoose** para gestionar
 
 1. Clonar el repositorio e ingresar a la carpeta del proyecto:
    ```bash
-   git clone <URL_DE_TU_REPOSITORIO>
+   git clone https://github.com/wihlberjara-del/Fastship-backend-lab2.git
    cd fastship-backend
    ```
 
