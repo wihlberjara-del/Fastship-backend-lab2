@@ -1,6 +1,6 @@
 # FastShip Backend (Express + MongoDB)
 
-API REST desarrollada con **Node.js**, **Express** y **Mongoose** para gestionar envíos de paquetes de la startup **FastShip** (registro de envíos, consulta de envíos activos, búsqueda por ID y actualización de estados)[cite: 2, 3].
+API REST desarrollada con **Node.js**, **Express** y **Mongoose** para gestionar envíos de paquetes de la startup **FastShip** (registro de envíos, consulta de envíos activos, búsqueda por ID y actualización de estados).
 
 ## Requisitos previos
 * Node.js (versión LTS recomendada)
@@ -74,12 +74,12 @@ Base URL: `http://localhost:3000/api/envios`
     "estado": "en tránsito"
   }
   ```
-  *(Estados válidos: `"pendiente"`, `"en tránsito"`, `"entregado"`)*[cite: 2]
+  *(Estados válidos: `"pendiente"`, `"en tránsito"`, `"entregado"`)*
 * **Respuesta esperada (`200 OK`):** devuelve el envío actualizado.
 
 ## Argumentación técnica
 
-* **Estructuras de datos en MongoDB:** Utilizar un documento en MongoDB mediante un esquema de Mongoose permite almacenar de forma flexible y legible los datos de cada envío (`idPedido`, `remitente`, `destinatario`, `direccionEntrega`, `estado` y marcas de tiempo `timestamps`). Definir `unique: true` en `idPedido` evita duplicados de pedidos y `enum` en `estado` restringe los valores a los estados del negocio (`pendiente`, `en tránsito`, `entregado`)[cite: 2].
+* **Estructuras de datos en MongoDB:** Utilizar un documento en MongoDB mediante un esquema de Mongoose permite almacenar de forma flexible y legible los datos de cada envío (`idPedido`, `remitente`, `destinatario`, `direccionEntrega`, `estado` y marcas de tiempo `timestamps`). Definir `unique: true` en `idPedido` evita duplicados de pedidos y `enum` en `estado` restringe los valores a los estados del negocio (`pendiente`, `en tránsito`, `entregado`).
 * **Rutas y controladores en Express:** Separar `routes/envios.js` de `controllers/enviosController.js` mantiene el código modular y fácil de mantener: las rutas definen los endpoints y métodos HTTP, mientras los controladores concentran la lógica de negocio y la interacción con el modelo.
 * **Manejo de errores y validaciones:** Se validan los datos tanto a nivel de esquema en Mongoose como en las peticiones (por ejemplo, verificando estados permitidos y validez de `ObjectId`), devolviendo códigos HTTP coherentes (`200`, `201`, `400`, `404`, `409` y `500`) en lugar de fallos no controlados.
 
