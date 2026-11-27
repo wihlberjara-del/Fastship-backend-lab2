@@ -1,0 +1,34 @@
+### 1. Crear envío (POST)
+POST http://localhost:3000/api/envios
+Content-Type: application/json
+
+{
+  "idPedido": "PED-1001",
+  "remitente": "Tienda Central Lima",
+  "destinatario": "Carlos Mendoza",
+  "direccionEntrega": "Av. Universitaria 1800, San Martín de Porres"
+}
+
+### 2. Consultar envíos activos (GET)
+
+GET http://localhost:3000/api/envios/activos
+
+
+### 3. Buscar por ID (GET)
+GET http://localhost:3000/api/envios/PED-1001
+
+### 4A. Actualizar estado válido (PATCH)
+PATCH http://localhost:3000/api/envios/PED-1001/estado
+Content-Type: application/json
+
+{
+  "estado": "en tránsito"
+}
+
+### 4B. Probar estado inválido (PATCH)
+PATCH http://localhost:3000/api/envios/PED-1001/estado
+Content-Type: application/json
+
+{
+  "estado": "cancelado"
+}
